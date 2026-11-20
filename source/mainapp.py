@@ -46,7 +46,7 @@ from wslbox import WslBox
 
 
 DEFAULT_SIZE = (480, 720)
-MIN_SIZE = (360, 480)
+MIN_SIZE = (340, 480)
 
 MENU_ITEMS = (('Resources', 'chart'), ('Processes', 'list'), ('Hardware', 'chip'),
               ('Monitors', 'monitor'), ('Disks', 'disk'), ('WSL', 'terminal'), None,
