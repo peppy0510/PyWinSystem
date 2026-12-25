@@ -1006,6 +1006,12 @@ class NumberEntry:
         self.Bind(wx.EVT_KEY_DOWN, self.on_entry_key)
         self.Bind(wx.EVT_CHAR, self.on_entry_char)
         self.Bind(wx.EVT_KILL_FOCUS, self.on_entry_blur)
+        self.Bind(wx.EVT_WINDOW_DESTROY, self.on_entry_destroy)
+
+    def on_entry_destroy(self, event):
+        # a poll after the window is gone crashes the app (0xc0000374)
+        self.entry_timer.Stop()
+        event.Skip()
 
     def start_entry(self, text):
         self.entry = {'text': text, 'caret': len(text), 'anchor': 0}
@@ -1561,6 +1567,12 @@ class ScrollBar(Canvas):
         self.shown_at = 0.0
         self.timer = wx.Timer(self)
         self.Bind(wx.EVT_TIMER, self.on_fade)
+        self.Bind(wx.EVT_WINDOW_DESTROY, self.on_destroy)
+
+    def on_destroy(self, event):
+        # a beat after the window is gone crashes the app (0xc0000374)
+        self.timer.Stop()
+        event.Skip()
 
     def set_span(self, ratio, span):
         self.ratio = min(1.0, max(0.0, ratio))
