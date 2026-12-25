@@ -152,6 +152,7 @@ class WslBox(ScrollArea):
         self.read_again = False
         self.active = False
         self.busy = None
+        self.queued = False
         self.confirming = False
         self.read_at = 0
         self.config_backed_up = False
@@ -356,7 +357,10 @@ class WslBox(ScrollArea):
         self.read_at = time.monotonic()
         self.read_card.set_caption('Read again')
         self.status = status
-        if self.read_again:
+        if self.queued:
+            self.queued = False
+            self.start_action()
+        elif self.read_again:
             self.read()
         # a rebuild would take the field away under the typing
         if self.is_editing():
@@ -430,7 +434,7 @@ class WslBox(ScrollArea):
             self.read()
 
     def run(self, action):
-        if self.busy or self.reading:
+        if self.busy:
             return
         caption, working, function = ACTIONS[action]
         card = self.cards[action]
@@ -448,6 +452,14 @@ class WslBox(ScrollArea):
         # log lines from before the press are not this action's steps
         self.busy_stamp = time.strftime('%Y-%m-%d %H:%M:%S')
         self.busy_timer.Start(BUSY_SPIN_MS)
+        # a running read calls wsl.exe, which could start WSL again under a restart
+        self.queued = self.reading
+        if not self.queued:
+            self.start_action()
+
+    def start_action(self):
+        action = self.busy
+        caption, working, function = ACTIONS[action]
         settings = wslsettings.load()[0]
         elevate = wslmanager.needs_admin(action, settings) and not is_admin()
 
