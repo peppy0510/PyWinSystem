@@ -24,6 +24,7 @@ from controls import get_pen
 from hovertip import show_hover_tip
 from meters import ValueCard
 from meters import format_bytes
+from meters import plural
 from utilities import BUTTON_GAP
 from utilities import BUTTON_HEIGHT
 from utilities import call_painted
@@ -288,7 +289,8 @@ class HardwareBox(ScrollArea):
             if channels['rated'] and channels['rated'] != channels['speed']:
                 speed += f' of {channels["rated"]} rated'
             body.append(ValueCard(board, theme, name, join(
-                f'{channels["modules"]} modules in {channels["count"]} channels', speed,
+                f'{plural(channels["modules"], "module")} in '
+                f'{plural(channels["count"], "channel")}', speed,
                 'peak = MT/s × 8 bytes × channels'),
                 f'{channels["bandwidth"] / 10 ** 9:.1f} GB/s'))
         controllers = {channel[0] for channel in map(hardware.get_channel, modules) if channel}
@@ -301,7 +303,7 @@ class HardwareBox(ScrollArea):
             body.append(ValueCard(board, theme, label, describe_module(module),
                                   format_bytes(module['size'])))
         panels.append(self.add_panel('memory', 'Memory', body, join(
-            format_bytes(found['total']), f'{len(modules)} modules' if modules else '')))
+            format_bytes(found['total']), plural(len(modules), 'module') if modules else '')))
 
         displays = found.get('monitors', [])
         owners = {(monitor.get('card'), monitor.get('output'), monitor.get('connector')): monitor

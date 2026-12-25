@@ -24,6 +24,7 @@ from controls import get_button_width
 from icons import draw_glyph
 from meters import VALUE_FONT
 from meters import format_bytes
+from meters import plural
 from utilities import BAND_INSET
 from utilities import BUTTON_GAP
 from utilities import BUTTON_HEIGHT
@@ -508,7 +509,7 @@ class ProcessList(Canvas):
                       ('User', row['user'] or MISSING, 1),
                       ('Parent', self.get_parent_text(row), 1),
                       ('Started', row['started'].strftime('%Y-%m-%d %H:%M:%S'), 1),
-                      ('State', f'{row["state"]} · {int(row["threads"])} threads', 1),
+                      ('State', f'{row["state"]} · {plural(int(row["threads"]), "thread")}', 1),
                       ('Memory', f'Resident {format_bytes(row["memory"])}', 1)]
             return self.lay_detail(fields, ['command'], width, {'command': row['command']})
         command = details.get('cmdline')
@@ -520,8 +521,8 @@ class ProcessList(Canvas):
                   ('User', describe(details.get('user')), 1),
                   ('Parent', self.get_parent_text(row), 1),
                   ('Started', started.strftime('%Y-%m-%d %H:%M:%S') if started else MISSING, 1),
-                  ('Threads', f'{int(row["threads"])} threads · {int(row["handles"])} handles · '
-                   f'session {int(row["session"])}', 1),
+                  ('Threads', f'{plural(int(row["threads"]), "thread")} · '
+                   f'{plural(int(row["handles"]), "handle")} · session {int(row["session"])}', 1),
                   ('Memory', f'Private {format_bytes(row["memory"])} · working set '
                    f'{format_bytes(row["working_set"])} · commit '
                    f'{format_bytes(row["commit"])}', 2),

@@ -51,6 +51,10 @@ def format_bytes(value):
         value /= 1024
 
 
+def plural(count, word):
+    return f'{count:,} {word}' + ('' if count == 1 else 's')
+
+
 def get_rate_scale(peak):
     # a row keeps the unit of its graph's top, so readings change unit only when the graph
     # rescales; KB/s is the smallest

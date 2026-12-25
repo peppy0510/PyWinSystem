@@ -23,6 +23,7 @@ from meters import ReadoutCard
 from meters import VALUE_FONT
 from meters import ValueCard
 from meters import format_bytes
+from meters import plural
 from utilities import call_painted
 from utilities import get_font
 from utilities import get_text_width
@@ -138,8 +139,8 @@ class DiskBox(ScrollArea):
                   f'Spare {health["spare"]}%, warns below {health["spare_threshold"]}%',
                   health['used'] >= 90)
             value('Power-on time', f'{format_count(health["hours"])} h',
-                  f'{format_count(health["hours"] // 24)} days · '
-                  f'{format_count(health["power_cycles"])} power cycles')
+                  f'{plural(health["hours"] // 24, "day")} · '
+                  f'{plural(health["power_cycles"], "power cycle")}')
             value('Written', format_bytes(health['written']),
                   f'Read {format_bytes(health["read"])}')
             value('Unsafe shutdowns', format_count(health['unsafe_shutdowns']))
@@ -154,8 +155,8 @@ class DiskBox(ScrollArea):
                 value('Temperature', f'{health["temperature"]} °C')
             if health.get('hours') is not None:
                 value('Power-on time', f'{format_count(health["hours"])} h',
-                      f'{format_count(health["hours"] // 24)} days · '
-                      f'{format_count(health["power_cycles"])} power cycles')
+                      f'{plural(health["hours"] // 24, "day")} · '
+                      f'{plural(health["power_cycles"] or 0, "power cycle")}')
             for item in health['attributes']:
                 if item['id'] in (9, 12, 190, 194):
                     continue
