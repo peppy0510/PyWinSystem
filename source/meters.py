@@ -11,8 +11,8 @@ import collections
 import re
 import wx
 
-from controls import COPIED
 from controls import ActionCard
+from controls import COPIED
 from controls import CardBase
 from controls import draw_row_face
 from hovertip import hide_hover_tip

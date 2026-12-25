@@ -18,9 +18,9 @@ import winuac
 from controls import ActionCard
 from controls import Panel
 from controls import ScrollArea
-from meters import VALUE_FONT
 from meters import BUSY_DELAY
 from meters import ReadoutCard
+from meters import VALUE_FONT
 from meters import ValueCard
 from meters import format_bytes
 from utilities import call_painted

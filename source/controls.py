@@ -8,8 +8,8 @@ email: peppy0510@hotmail.com
 
 
 import math
-import time
 import re
+import time
 import wx
 
 from hovertip import hide_hover_tip
@@ -22,13 +22,13 @@ from utilities import BUTTON_PAD
 from utilities import CARD_HEIGHT
 from utilities import CHIP_FONT
 from utilities import CHIP_PAD
+from utilities import Canvas
 from utilities import HEADER_BAND
 from utilities import PANEL_GAP
 from utilities import PANEL_MARGIN
 from utilities import PANEL_PAD
 from utilities import PANEL_RADIUS
 from utilities import ROUND_SIZE
-from utilities import Canvas
 from utilities import apply_clip_siblings
 from utilities import draw_chevron
 from utilities import draw_frame
@@ -1683,7 +1683,8 @@ class ScrollArea(wx.Panel):
         for c in range(2, count + 1):
             best[c], cut[c] = [], []
             for i in range(n + 1):
-                choice = min(range(i, -1, -1), key=lambda j: max(best[c - 1][j], prefix[i] - prefix[j]))
+                choice = min(range(i, -1, -1),
+                             key=lambda j: max(best[c - 1][j], prefix[i] - prefix[j]))
                 best[c].append(max(best[c - 1][choice], prefix[i] - prefix[choice]))
                 cut[c].append(choice)
         starts, end = [], n
