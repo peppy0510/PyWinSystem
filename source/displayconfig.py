@@ -71,8 +71,9 @@ def get_info(info, kind, path_part):
     return ctypes.windll.user32.DisplayConfigGetDeviceInfo(ctypes.byref(info)) == 0
 
 
-# NVIDIA lists DVI heads that have no socket on the card, so an unused DVI is left out
-PHANTOM_OUTPUTS = ('DVI',)
+# NVIDIA lists DVI heads that have no socket on the card and a remote session lists a row of
+# indirect ones, so these are left out while unused
+PHANTOM_OUTPUTS = ('DVI', 'Indirect wired', 'Indirect virtual')
 PORT_ORDER = ('DisplayPort', 'USB-C DisplayPort', 'HDMI', 'DVI')
 
 
