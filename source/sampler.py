@@ -42,7 +42,7 @@ def parse_size(text):
 def read_wsl_config():
     config = {}
     try:
-        with open(WSL_CONFIG, encoding='utf-8') as file:
+        with open(WSL_CONFIG, encoding='utf-8', errors='replace') as file:
             section = ''
             for line in file:
                 line = line.split('#')[0].strip()
