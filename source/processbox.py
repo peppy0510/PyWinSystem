@@ -27,11 +27,11 @@ from meters import format_bytes
 from utilities import BAND_INSET
 from utilities import BUTTON_GAP
 from utilities import BUTTON_HEIGHT
+from utilities import Canvas
 from utilities import HEADER_BAND
 from utilities import PANEL_MARGIN
 from utilities import PANEL_PAD
 from utilities import PANEL_RADIUS
-from utilities import Canvas
 from utilities import apply_clip_siblings
 from utilities import draw_chevron
 from utilities import fill_rect
@@ -521,12 +521,12 @@ class ProcessList(Canvas):
                   ('Parent', self.get_parent_text(row), 1),
                   ('Started', started.strftime('%Y-%m-%d %H:%M:%S') if started else MISSING, 1),
                   ('Threads', f'{int(row["threads"])} threads · {int(row["handles"])} handles · '
-                              f'session {int(row["session"])}', 1),
+                   f'session {int(row["session"])}', 1),
                   ('Memory', f'Private {format_bytes(row["memory"])} · working set '
-                             f'{format_bytes(row["working_set"])} · commit '
-                             f'{format_bytes(row["commit"])}', 2),
+                   f'{format_bytes(row["working_set"])} · commit '
+                   f'{format_bytes(row["commit"])}', 2),
                   ('I/O', f'Read {format_bytes(row["read"])} · written '
-                          f'{format_bytes(row["written"])}', 1)]
+                   f'{format_bytes(row["written"])}', 1)]
         services = self.services.get(row['pid'])
         if services:
             fields.insert(2, ('Services', ', '.join(display or name for name, display in services),
@@ -1192,6 +1192,8 @@ class ProcessBox(wx.Panel):
     def close(self):
         self.active = False
         self.list.wsl.stop()
+        # a GDI+ context left for interpreter teardown crashes the exit (0xc0000005)
+        self.list.measure = self.list.measure_dc = None
 
     def set_rows(self, rows, now):
         if self.active:
