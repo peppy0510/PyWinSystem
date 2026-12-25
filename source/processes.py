@@ -254,7 +254,7 @@ def join_cmdline(parts):
 
 def open_location(path):
     if path and os.path.exists(path):
-        subprocess.Popen(['explorer.exe', '/select,', os.path.normpath(path)])
+        subprocess.Popen(f'explorer /select,"{os.path.normpath(path)}"')
 
 
 def read_command_line(pid):
