@@ -29,4 +29,6 @@ Name: "{group}\PyWinSystem"; Filename: "{app}\PyWinSystem.exe"
 Name: "{commondesktop}\PyWinSystem"; Filename: "{app}\PyWinSystem.exe"
 
 [Run]
-Filename: "{app}\PyWinSystem.exe"; Description: "Launch PyWinSystem"; Flags: nowait postinstall skipifsilent
+; Explorer starts it with a clean environment. After an in-app update Setup has the one of the
+; old copy, and a onefile exe would look for that copy's files. makebuild.py renames {win}\name.exe
+Filename: "{%WINDIR}\explorer.exe"; Parameters: """{app}\PyWinSystem.exe"""; Description: "Launch PyWinSystem"; Flags: nowait postinstall skipifsilent
