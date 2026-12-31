@@ -16,6 +16,7 @@ import wx
 import wx.adv
 
 import processes
+import rootcerts  # noqa # https on a Windows just installed
 
 from diskbox import DiskBox
 from displaystate import DisplayState
